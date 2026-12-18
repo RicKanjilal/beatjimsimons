@@ -1,4 +1,0 @@
-# One entry per clean dataset. Required keys (see docs/DATA_CONTRACT.md):
-#   source, url, coverage, frequency, update_lag, missing, reliability, license,
-#   pit_rule (how available_at is derived), revisions (are historical values revised?),
-#   ingest (module that builds it), status (usable | caution | rejected)

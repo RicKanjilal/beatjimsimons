@@ -7,7 +7,7 @@ Contract for every clean dataset (parquet at CLEAN_DIR/<name>.parquet):
                       A feature may only be used for a decision taken at time T if available_at <= T.
   * optional `symbol` for panel data; then (date, symbol) is unique, else date is unique.
   * remaining columns are values. No forward-filling at ingestion time.
-Every dataset must have an entry in datasets/registry.yaml (see docs/DATA_CONTRACT.md).
+Every dataset must have an entry in datasets/registry/<name>.yaml (see docs/DATA_CONTRACT.md).
 
 The holdout period (>= config.HOLDOUT_START) is stripped by `load` unless holdout=True,
 and each holdout read is appended to ledger/holdout_access.jsonl.
@@ -31,7 +31,7 @@ def path(name: str):
 def save(name: str, df: pd.DataFrame) -> None:
     """Validate against the contract and write."""
     if name not in registry():
-        raise ValueError(f"{name!r} has no entry in datasets/registry.yaml - document it first")
+        raise ValueError(f"{name!r} has no entry in datasets/registry/<name>.yaml - document it first")
     for col in ("date", "available_at"):
         if col not in df.columns:
             raise ValueError(f"{name}: missing required column {col!r}")
@@ -74,9 +74,9 @@ def _log_holdout(name: str, reason: str) -> None:
 
 
 def registry() -> dict:
-    if not config.REGISTRY_PATH.exists():
-        return {}
-    return yaml.safe_load(config.REGISTRY_PATH.read_text()) or {}
+    """name -> metadata, from datasets/registry/<name>.yaml"""
+    return {p.stem: (yaml.safe_load(p.read_text()) or {})
+            for p in sorted(config.REGISTRY_DIR.glob("*.yaml"))}
 
 
 def asof_join(decisions: pd.DataFrame, feature: pd.DataFrame, *, decision_time: str = "decision_time",

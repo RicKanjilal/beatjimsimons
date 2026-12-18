@@ -20,7 +20,7 @@ unique keys, no forward fill.
 | Weather observations (reanalysis) | date + 1 day 06:00 IST minimum; ERA5 final has ~5 day lag → document |
 | Search trends | Google Trends is re-normalised retroactively → `caution`; lag ≥ 3 days |
 
-Every dataset gets a `datasets/registry.yaml` entry with: source, url, coverage, frequency,
+Every dataset gets a `datasets/registry/<name>.yaml` file with: source, url, coverage, frequency,
 update_lag, missing, reliability, license, pit_rule, revisions, ingest, status.
 `status: rejected` entries stay in the registry with the reason — negative results are information.
 

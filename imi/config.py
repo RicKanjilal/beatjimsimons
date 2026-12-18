@@ -11,7 +11,7 @@ RAW_DIR = DATA_DIR / "raw"        # untouched downloads, one sub-dir per dataset
 CLEAN_DIR = DATA_DIR / "clean"    # canonical parquet, one file per dataset
 LEDGER_PATH = REPO / "ledger" / "experiments.jsonl"
 HOLDOUT_LOG = REPO / "ledger" / "holdout_access.jsonl"
-REGISTRY_PATH = REPO / "datasets" / "registry.yaml"
+REGISTRY_DIR = REPO / "datasets" / "registry"
 
 TZ = "Asia/Kolkata"
 

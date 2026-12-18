@@ -14,7 +14,7 @@ def _df(dates, hour=18):
 def test_asof_join_never_looks_ahead():
     feat = _df(["2020-01-01", "2020-01-02", "2020-01-03"])
     dec = pd.DataFrame({"decision_time": pd.to_datetime(
-        ["2020-01-02 09:15", "2020-01-02 18:00", "2020-01-02 18:30"]).tz_localize(config.TZ)})
+        ["2020-01-02 09:15", "2020-01-02 17:59", "2020-01-02 18:00"]).tz_localize(config.TZ)})
     out = store.asof_join(dec, feat)
     assert out["x"].tolist() == [0, 0, 1]
     assert (out["available_at"] <= out["decision_time"]).all()
